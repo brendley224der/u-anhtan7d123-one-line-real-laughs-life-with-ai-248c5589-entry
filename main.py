@@ -36,6 +36,11 @@ def validate(line):
         raise ValueError("keep the intervention setup")
     if not line.endswith("I wasn't invited."):
         raise ValueError("keep the exclusion punchline at the end")
+    # Revision after running the entry: also guard the three conspiring
+    # devices, so a future trim cannot quietly flatten the setup.
+    for device in ("AI assistant", "fridge", "watch"):
+        if device not in line:
+            raise ValueError(f"keep the conspiring {device}")
 
 
 def main():
